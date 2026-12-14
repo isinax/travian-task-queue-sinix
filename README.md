@@ -32,7 +32,7 @@ Instead of repeatedly checking resources and manually starting every upgrade, yo
 Two priority approaches are supported:
 ------------------------------------------------------
 
-contact me: Sina.badboy@gmail.com
+
 
 **Manual Priority**
 - Execute tasks according to their manually arranged order.
@@ -101,7 +101,7 @@ Major development areas include:
 
 Compatibility may vary depending on the Travian server interface and game version.
 
----
+---contact me: Sina.badboy@gmail.com
 
 ## Important Notes
 
