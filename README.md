@@ -1,111 +1,57 @@
 # Travian Task Queue — Sinix Edition
 
-**A smart task scheduler for Travian.**
+A userscript for organizing building-upgrade and troop-training tasks across multiple Travian villages.
 
-Travian Task Queue is a userscript designed to automate and organize building upgrades and troop training tasks across multiple villages.
-
-Instead of repeatedly checking resources and manually starting every upgrade, you can add tasks to a queue and let the scheduler monitor their progress.
-
-> **Development status: Beta**
->
-> This project is under active development. Some features and scheduling behaviors still require testing on live Travian servers.
-
----
+> **Development status: Beta.** Test carefully on your server before relying on automated actions.
 
 ## Features
 
-### 1. Task Queue Management
-- Add building upgrade tasks.
-- Add troop training tasks.
-- Keep tasks in a persistent queue.
-- Pause, resume, reorder, and remove tasks.
-- Keep unfinished tasks queued until their requirements are met.
-
-### 2. Multi-Village Support
-- Manage tasks across multiple villages.
-- Associate each task with its target village.
-- Track resources independently for each village.
-- Navigate to the appropriate village when a scheduled task needs attention.
-
-### 3. Task Priority
-
-Two priority approaches are supported:
-------------------------------------------------------
-
-
-
-**Manual Priority**
-- Execute tasks according to their manually arranged order.
-
-**Resource Priority**
-- Evaluate available resources against task costs.
-- Prefer tasks that are currently affordable.
-- Avoid mixing resources from different villages.
-
-### 4. Smart Scheduling
-- Monitor queued tasks.
-- Re-evaluate tasks when resources become available.
-- Keep blocked tasks in the queue.
-- Separate automatic page refresh from task navigation.
-
-### 5. Refresh Controls
-Different refresh behaviors can be configured to control how the scheduler interacts with the game.
-
-The goal is to give players control over automatic refresh and navigation rather than forcing unnecessary page reloads.
-
-### 6. Interface Customization
-- Multiple interface themes.
-- Adjustable panel width and opacity.
-- Draggable interface panel.
-- Saved interface position.
-- Expandable settings.
-
-### 7. Persistent Storage
-Task information and user settings are saved locally so they can remain available between page visits.
-
----
-
-## Sinix Edition — Development Improvements
-
-This edition has undergone several development iterations focused on improving scheduling logic and usability.
-
-Major development areas include:
-
-- Improved task management and queue organization.
-- Multi-village task scheduling.
-- Independent resource evaluation for each village.
-- Manual and resource-based priority systems.
-- Better building and troop-training page detection.
-- Improved task waiting and retry behavior.
-- Separation of refresh behavior from navigation.
-- Interface customization and persistent settings.
-- Improved handling of unavailable resources and prerequisites.
-
----
+- Persistent task queue for building upgrades and troop training.
+- Multi-village task management.
+- Manual task ordering and resource-aware priority.
+- Automatic navigation to the village and building associated with a task.
+- Configurable refresh behavior.
+- Customizable interface themes, width, opacity, and position.
+- Local persistence of tasks and settings.
 
 ## Installation
 
-1. Install the Tampermonkey browser extension.
-2. Download the `.user.js` script from this repository.
-3. Open the downloaded file in your browser.
-4. Install the userscript through Tampermonkey.
-5. Open Travian and configure your task queue.
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the stable userscript file:
+   [Travian Task Queue — Sinix Edition](https://raw.githubusercontent.com/isinax/travian-task-queue-sinix/main/Travian_Task_Queue_Sinix_Edition.user.js)
+3. Confirm installation in Tampermonkey.
+4. Open Travian and configure the task queue.
 
----
+Tampermonkey checks the script's `@updateURL` for future updates.
+
+## Latest version
+
+**v2.9.0**
+
+### v2.9.0 highlights
+
+- Fixed village-slot detection on `/building` pages (`inslot` is used for the village slot; `id` identifies the building).
+- Building tasks now represent exactly one upgrade; no target-level tracking is used.
+- Building tasks navigate directly to the selected building in the correct village.
+- A task is removed only after the game accepts the upgrade request.
+- Uncertain or rejected requests are marked for manual confirmation instead of being automatically retried, preventing duplicate upgrades.
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 ## Compatibility
 
-- Travian (browser version)
-- Tampermonkey
-- Chromium-based browsers and compatible browsers supporting Tampermonkey
+- Travian Legends browser version.
+- Tampermonkey.
+- Chromium-based browsers and other browsers supported by Tampermonkey.
 
-Compatibility may vary depending on the Travian server interface and game version.
+Compatibility may vary with Travian server interfaces and game updates.
 
----contact me: Sina.badboy@gmail.com
+## Important notes
 
-## Important Notes
+- This is an independent community project and is not affiliated with, endorsed by, or officially connected to Travian Games.
+- Automated interactions depend on the game interface and may need adjustments when Travian changes its pages or behavior.
+- The script has been syntax-checked, but v2.9.0 has not yet been verified on every live Travian server.
 
-- This is an independent community project.
-- It is not affiliated with, endorsed by, or officially connected to Travian Games.
-- Resource availability and completion-time estimates depend on the information exposed by the game interface.
-- Automated interactions should be tested carefully before relying on
+## Contact
+
+Sina.badboy@gmail.com
